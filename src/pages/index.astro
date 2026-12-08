@@ -1,0 +1,132 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectListing from '../components/ProjectListing.astro';
+import '../styles/site.css';
+
+// Development serves the full font so newly typed text is visible immediately.
+const devFont = import.meta.env.DEV
+  ? (await import('@fontsource-variable/m-plus-1-code/index.css?url')).default
+  : undefined;
+const projects = (await getCollection('projects')).sort((a, b) =>
+  a.data.name.localeCompare(b.data.name, 'ja') || a.id.localeCompare(b.id, 'en')
+);
+const github = 'https://github.com/codefordeaf';
+const githubIcon = '/art/github-invertocat.svg';
+const source = import.meta.env.PUBLIC_SOURCE_URL;
+const title = 'Code for Deaf | ろう者の生活に、オープンソース文化を';
+const description = 'Code for Deafは、ろう者の生活に役立つ技術を、みんなで作り、共有し、育てていくためのオープンな場。プロジェクトや参加方法を紹介します。';
+const canonical = new URL('/', Astro.site);
+const shareImage = new URL('/art/collaboration-social.jpg', canonical);
+
+const principles = [
+  { name: 'Deaf-led', text: 'ろう者自身が課題を発見し、方向性を決める。', motif: 'origin' },
+  { name: 'Open Source', text: '成果を公開し、誰もがライセンスに基づいて活用・改善・共有できるようにする。', motif: 'layers' },
+  { name: 'Open Participation', text: 'ろう者か聴者か、技術経験の有無にかかわらず、さまざまな形で参加できる。', motif: 'gather' },
+];
+const ways = [
+  { name: 'アイデアを出す', text: '日々の暮らしで困ったことや、「こんな道具があったらいいな」と思ったことを教えてください。' },
+  { name: '作ったものを公開する', text: '自分で作ったアプリやツールを公開して、みんなに紹介できます。AIを使った試作品も歓迎します。' },
+  { name: 'プロジェクトを手伝う', text: '開発やデザイン、コードレビューのほか、アプリを試して感想を伝えたり、使い方を書いたり、翻訳したりする形でも参加できます。' },
+];
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../scripts/header-scroll.ts"></script>
+    {devFont && <link rel="stylesheet" href={devFont} />}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="Code for Deaf" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="二つの手が朱色の立方体を受け渡すイラスト" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content="二つの手が朱色の立方体を受け渡すイラスト" />
+  </head>
+  <body>
+    <a class="skip" href="#main">本文へ移動</a>
+    <header class="masthead">
+      <div class="wrap header-inner">
+        <a class="wordmark font-code" href="#main" lang="en">Code for Deaf</a>
+        <nav class="main-nav font-code" aria-label="メインナビゲーション">
+          <a href="#projects" lang="en">Projects</a>
+          <a href="#join" lang="en">Join</a>
+        </nav>
+        <a href={github} class="header-github icon-link" title="Code for DeafのGitHub"><img src={githubIcon} width="24" height="24" alt="Code for DeafのGitHub" /></a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow font-code" lang="en">Deaf-led open source community</p>
+            <h1 id="hero-title"><span>ろうコミュニティに、</span><span>オープンソース文化を</span></h1>
+            <p class="hero-description">Code for Deafは、ろうコミュニティの生活や経験から生まれるアプリやサービスを、みんなで作り、共有し、育てていくためのオープンな場です。</p>
+            <div class="actions font-code">
+              <a class="button primary" href="#projects">プロジェクトを見る <span aria-hidden="true">↓</span></a>
+              <a class="button secondary icon-link" href={github} title="Code for DeafのGitHub"><img src={githubIcon} width="24" height="24" alt="Code for DeafのGitHub" /></a>
+            </div>
+          </div>
+          <figure class="print-field">
+            <i class="register tl" aria-hidden="true"></i><i class="register tr" aria-hidden="true"></i>
+            <img src="/art/collaboration.webp" alt="二つの手が朱色の立方体を受け渡す版画風のイラスト" width="1280" height="853" fetchpriority="high" />
+            <i class="register bl" aria-hidden="true"></i><i class="register br" aria-hidden="true"></i>
+          </figure>
+        </div>
+      </section>
+      <section class="principles" aria-label="活動の3つの原則">
+        <div class="wrap section">
+          <ul class="principles-list">
+            {principles.map(({ name, text, motif }) => <li>
+              <div class:list={['motif', motif]} aria-hidden="true"><i></i><i></i><i></i></div>
+              <h2 lang="en">{name}</h2><p>{text}</p>
+            </li>)}
+          </ul>
+        </div>
+      </section>
+      <section id="projects" class="wrap section projects" aria-labelledby="projects-title" tabindex="-1">
+        <h2 id="projects-title" class="section-title">
+          <span lang="en">Projects</span>
+          <span class="label-ja">プロジェクト</span>
+        </h2>
+        {projects.map(project => <ProjectListing project={project} />)}
+      </section>
+      <section id="join" class="involvement" aria-labelledby="involved-title" tabindex="-1">
+        <div class="wrap section involved-layout">
+          <div>
+            <h2 id="involved-title" class="section-title">
+              <span lang="en">Join</span>
+              <span class="label-ja">参加方法</span>
+            </h2>
+            <p class="invitation">プログラミングの経験は問いません。<br />興味のあるプロジェクトに、できることから参加できます。</p>
+            <a class="button primary font-code" href={github} aria-label="GitHubで参加する"><img src={githubIcon} width="24" height="24" alt="" />で参加する</a>
+          </div>
+          <ul class="ways">
+            {ways.map(({ name, text }) => <li><h3>{name}</h3><p>{text}</p></li>)}
+          </ul>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <div><p class="wordmark font-code" lang="en">Code for Deaf</p><p>このサイトもオープンソースで共同開発しています。</p></div>
+        <nav class="font-code" aria-label="フッターナビゲーション">
+          <a href={github} class="icon-link" title="Code for DeafのGitHub"><img src={githubIcon} width="24" height="24" alt="Code for DeafのGitHub" /></a>
+          {source && <a href={source}>サイトのソースコード <span aria-hidden="true">↗</span></a>}
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
