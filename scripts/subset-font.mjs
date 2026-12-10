@@ -17,7 +17,7 @@ function codeText(node, inheritsCode = false) {
   const isHeading = ['h1', 'h2', 'h3'].includes(node.tagName);
   const usesCode = !classes.includes('label-ja') && (isHeading || classes.includes('font-code') || inheritsCode);
   const text = (node.childNodes ?? []).map(child => codeText(child, usesCode)).join('');
-  return classes.includes('eyebrow') ? text.toUpperCase() : text;
+  return classes.includes('uppercase') ? text.toUpperCase() : text;
 }
 
 // Intersect the page's characters with each Unicode range supplied by Fontsource.

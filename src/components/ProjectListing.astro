@@ -10,24 +10,30 @@ const { project } = Astro.props;
 const { name, japaneseName, summary, platform, category, status, repository, website, license, maintainer, icon } = project.data;
 const { Content } = await render(project);
 ---
-<article class="project-entry">
-  <div class="project-identity">
-    <span class:list={['status', 'font-code', { released: status === 'released' }]} lang="en">
+<article class="project-entry detail-grid border-t border-ink py-6 last:pb-0 mobile:gap-[1.2rem] tablet:py-[2.3rem]">
+  <div>
+    <span class:list={[
+      'inline-flex items-center gap-2 font-code text-[.8rem] font-semibold text-accent-dark',
+      'before:size-[.6rem] before:rounded-[50%] before:border-[1.5px] before:border-current',
+      { 'before:bg-current': status === 'released' },
+    ]} lang="en">
       {status === 'released' ? 'Released' : 'Coming Soon'}
     </span>
-    <h3>{icon && <Image src={icon} width={48} height={48} alt="" loading="lazy" />}{name}</h3>
-    {japaneseName && <p class="project-ja">{japaneseName}</p>}
+    <h3 class="mt-[.55rem] mb-[.15rem] flex items-center gap-[.65rem] text-[clamp(2.2rem,3.6vw,3.8rem)] font-[580] tracking-[-.055em]">
+      {icon && <Image src={icon} width={48} height={48} alt="" loading="lazy" />}{name}
+    </h3>
+    {japaneseName && <p class="text-muted">{japaneseName}</p>}
   </div>
-  <div class="project-info">
-    <p class="project-summary">{summary}</p>
-    <div class="project-body"><Content /></div>
-    <dl class="project-meta font-code">
+  <div class="min-w-0">
+    <p class="text-[clamp(1.1rem,1.6vw,1.45rem)] font-[650]">{summary}</p>
+    <div class="project-body mt-2"><Content /></div>
+    <dl class="project-meta mt-[1.6rem] flex flex-wrap gap-x-10 gap-y-4 font-code">
       <div><dt lang="en">Platform</dt><dd>{platform}</dd></div>
       <div><dt lang="en">Category</dt><dd>{category}</dd></div>
       {license && <div><dt lang="en">License</dt><dd>{license}</dd></div>}
       {maintainer && <div><dt lang="en">Maintainer</dt><dd>{maintainer}</dd></div>}
     </dl>
-    {(repository || website) && <div class="project-links">
+    {(repository || website) && <div class="mt-4 flex flex-wrap gap-4">
       {repository && <a href={repository}>リポジトリ<span aria-hidden="true"> ↗</span></a>}
       {website && <a href={website}>公式サイト<span aria-hidden="true"> ↗</span></a>}
     </div>}

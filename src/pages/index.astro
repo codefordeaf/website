@@ -56,75 +56,93 @@ const ways = [
     <meta name="twitter:image:alt" content="二つの手が朱色の立方体を受け渡すイラスト" />
   </head>
   <body>
-    <a class="skip" href="#main">本文へ移動</a>
-    <header class="masthead">
-      <div class="wrap header-inner">
-        <a class="wordmark font-code" href="#main" lang="en">Code for Deaf</a>
-        <nav class="main-nav font-code" aria-label="メインナビゲーション">
-          <a href="#projects" lang="en">Projects</a>
-          <a href="#join" lang="en">Join</a>
+    <a class="absolute top-2 left-gutter z-5 -translate-y-[180%] bg-ink px-4 py-[.4rem] text-white focus:translate-y-0" href="#main">本文へ移動</a>
+    <header class="masthead border-b border-rule">
+      <div class="wrap flex min-h-20 items-center gap-[clamp(1rem,3vw,3rem)]
+                  mobile:min-h-18 mobile:flex-wrap mobile:gap-x-3 mobile:gap-y-1 mobile:py-2 narrow:grid narrow:grid-cols-[1fr_auto]">
+        <a class="wordmark mr-auto font-code" href="#main" lang="en">Code for Deaf</a>
+        <nav class="main-nav nav-type flex items-center gap-[clamp(.9rem,2.6vw,2.8rem)] font-code narrow:col-span-full narrow:row-start-2" aria-label="メインナビゲーション">
+          <a class="nav-link" href="#projects" lang="en">Projects</a>
+          <a class="nav-link" href="#join" lang="en">Join</a>
         </nav>
-        <a href={github} class="header-github icon-link" title="Code for DeafのGitHub"><img src={githubIcon} width="24" height="24" alt="Code for DeafのGitHub" /></a>
+        <a href={github} class="nav-type icon-link flex border border-ink hover:bg-[#e9e8df] narrow:col-start-2 narrow:row-start-1" title="Code for DeafのGitHub">
+          <img class="github-icon" src={githubIcon} width="24" height="24" alt="Code for DeafのGitHub" />
+        </a>
       </div>
     </header>
     <main id="main" tabindex="-1">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="wrap hero-layout">
-          <div class="hero-copy">
-            <p class="eyebrow font-code" lang="en">Deaf-led open source community</p>
-            <h1 id="hero-title"><span>ろうコミュニティに、</span><span>オープンソース文化を</span></h1>
-            <p class="hero-description">Code for Deafは、ろうコミュニティの生活や経験から生まれるアプリやサービスを、みんなで作り、共有し、育てていくためのオープンな場です。</p>
-            <div class="actions font-code">
-              <a class="button primary" href="#projects">プロジェクトを見る <span aria-hidden="true">↓</span></a>
-              <a class="button secondary icon-link" href={github} title="Code for DeafのGitHub"><img src={githubIcon} width="24" height="24" alt="Code for DeafのGitHub" /></a>
+      <section class="border-b border-ink" aria-labelledby="hero-title">
+        <div class="wrap grid grid-cols-1 items-center gap-8 pt-10 pb-7
+                    tablet:grid-cols-[1.1fr_1fr] tablet:gap-6 tablet:py-[clamp(3.25rem,5.4vw,6rem)]
+                    desktop:grid-cols-2 desktop:gap-[clamp(2rem,4vw,5rem)]">
+          <div class="@container min-w-0">
+            <p class="flex items-center gap-[.7rem] font-code text-[.78rem] leading-[1.5] font-semibold tracking-[.06em] uppercase
+                      before:h-[.32rem] before:w-[1.65rem] before:bg-accent compact:text-[.68rem]" lang="en">Deaf-led open source community</p>
+            <h1 id="hero-title" class="my-4 text-[clamp(1.75rem,10cqi,3.55rem)] leading-[1.24] font-bold tracking-[-.065em]
+                                       tablet:my-6 tablet:text-[clamp(1.75rem,10.5cqi,4.65rem)]">
+              <span class="block">ろうコミュニティに、</span><span class="block">オープンソース文化を</span>
+            </h1>
+            <p class="max-w-[32em] text-[.95rem] leading-[1.95] text-[#3a3e38] tablet:max-w-[31em] desktop:text-[1rem]">Code for Deafは、ろうコミュニティの生活や経験から生まれるアプリやサービスを、みんなで作り、共有し、育てていくためのオープンな場です。</p>
+            <div class="mt-5 flex flex-wrap items-center gap-3 font-code compact:gap-2 tablet:mt-[1.8rem]">
+              <a class="button group bg-ink text-paper hover:bg-[#393d35]" href="#projects">
+                プロジェクトを見る <span class="inline-block text-[1.1em] text-accent-light motion-safe:transition-transform motion-safe:duration-180 motion-safe:ease-[ease-out] motion-safe:group-hover:translate-y-[3px]" aria-hidden="true">↓</span>
+              </a>
+              <a class="button icon-link w-[3.15rem] bg-paper p-0 hover:bg-[#e9e8df]" href={github} title="Code for DeafのGitHub">
+                <img class="github-icon" src={githubIcon} width="24" height="24" alt="Code for DeafのGitHub" />
+              </a>
             </div>
           </div>
-          <figure class="print-field">
-            <i class="register tl" aria-hidden="true"></i><i class="register tr" aria-hidden="true"></i>
-            <img src="/art/collaboration.webp" alt="二つの手が朱色の立方体を受け渡す版画風のイラスト" width="1280" height="853" fetchpriority="high" />
-            <i class="register bl" aria-hidden="true"></i><i class="register br" aria-hidden="true"></i>
+          <figure class="print-field aspect-[1.75] tablet:aspect-[1.28]">
+            <i class="register -top-[.4rem] -left-[.4rem]" aria-hidden="true"></i><i class="register -top-[.4rem] -right-[.4rem]" aria-hidden="true"></i>
+            <img class="block h-auto w-full mix-blend-multiply motion-safe:animate-print-in mobile:absolute mobile:inset-0 mobile:h-full mobile:object-contain"
+                 src="/art/collaboration.webp" alt="二つの手が朱色の立方体を受け渡す版画風のイラスト" width="1280" height="853" fetchpriority="high" />
+            <i class="register -bottom-[.4rem] -left-[.4rem]" aria-hidden="true"></i><i class="register -bottom-[.4rem] -right-[.4rem]" aria-hidden="true"></i>
           </figure>
         </div>
       </section>
-      <section class="principles" aria-label="活動の3つの原則">
-        <div class="wrap section">
-          <ul class="principles-list">
-            {principles.map(({ name, text, motif }) => <li>
+      <section class="border-b border-rule bg-panel" aria-label="活動の3つの原則">
+        <div class="wrap py-section">
+          <ul class="grid grid-cols-1 tablet:grid-cols-3">
+            {principles.map(({ name, text, motif }) => <li class="principle-item">
               <div class:list={['motif', motif]} aria-hidden="true"><i></i><i></i><i></i></div>
-              <h2 lang="en">{name}</h2><p>{text}</p>
+              <h2 class="text-subheading font-[560] tracking-[-.055em]" lang="en">{name}</h2>
+              <p class="mt-[.65rem] max-w-[34em] mobile:col-start-2">{text}</p>
             </li>)}
           </ul>
         </div>
       </section>
-      <section id="projects" class="wrap section projects" aria-labelledby="projects-title" tabindex="-1">
-        <h2 id="projects-title" class="section-title">
+      <section id="projects" class="wrap py-section" aria-labelledby="projects-title" tabindex="-1">
+        <h2 id="projects-title" class="section-title mb-[2.3rem]">
           <span lang="en">Projects</span>
           <span class="label-ja">プロジェクト</span>
         </h2>
         {projects.map(project => <ProjectListing project={project} />)}
       </section>
-      <section id="join" class="involvement" aria-labelledby="involved-title" tabindex="-1">
-        <div class="wrap section involved-layout">
+      <section id="join" class="bg-ink text-paper" aria-labelledby="involved-title" tabindex="-1">
+        <div class="wrap detail-grid py-section mobile:gap-10">
           <div>
             <h2 id="involved-title" class="section-title">
               <span lang="en">Join</span>
               <span class="label-ja">参加方法</span>
             </h2>
-            <p class="invitation">プログラミングの経験は問いません。<br />興味のあるプロジェクトに、できることから参加できます。</p>
-            <a class="button primary font-code" href={github} aria-label="GitHubで参加する"><img src={githubIcon} width="24" height="24" alt="" />で参加する</a>
+            <p class="my-6 text-on-dark">プログラミングの経験は問いません。<br />興味のあるプロジェクトに、できることから参加できます。</p>
+            <a class="button inline-flex gap-[.45rem] bg-accent font-code text-ink hover:bg-accent-light focus-visible:outline-[#a4caff]" href={github} aria-label="GitHubで参加する"><img class="github-icon" src={githubIcon} width="24" height="24" alt="" />で参加する</a>
           </div>
-          <ul class="ways">
-            {ways.map(({ name, text }) => <li><h3>{name}</h3><p>{text}</p></li>)}
+          <ul>
+            {ways.map(({ name, text }) => <li class="border-t border-[#60615a] py-[1.4rem] first:border-0 first:pt-0 last:pb-0">
+              <h3 class="text-subheading leading-[1.4] font-[560] tracking-[-.025em]">{name}</h3>
+              <p class="mt-[.65rem] max-w-[34em] text-on-dark">{text}</p>
+            </li>)}
           </ul>
         </div>
       </section>
     </main>
     <footer>
-      <div class="wrap footer-inner">
-        <div><p class="wordmark font-code" lang="en">Code for Deaf</p><p>このサイトもオープンソースで共同開発しています。</p></div>
-        <nav class="font-code" aria-label="フッターナビゲーション">
-          <a href={github} class="icon-link" title="Code for DeafのGitHub"><img src={githubIcon} width="24" height="24" alt="Code for DeafのGitHub" /></a>
-          {source && <a href={source}>サイトのソースコード <span aria-hidden="true">↗</span></a>}
+      <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-10">
+        <div><p class="wordmark font-code" lang="en">Code for Deaf</p><p class="mt-2 text-[.85rem] text-muted">このサイトもオープンソースで共同開発しています。</p></div>
+        <nav class="nav-type flex flex-wrap items-center gap-[1.3rem] font-code" aria-label="フッターナビゲーション">
+          <a href={github} class="nav-link icon-link" title="Code for DeafのGitHub"><img class="github-icon" src={githubIcon} width="24" height="24" alt="Code for DeafのGitHub" /></a>
+          {source && <a class="nav-link gap-[.3rem]" href={source}>サイトのソースコード <span aria-hidden="true">↗</span></a>}
         </nav>
       </div>
     </footer>
