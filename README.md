@@ -35,13 +35,15 @@ After Astro renders the Markdown, `npm run build` collects the characters used i
 | File or directory | Purpose |
 | --- | --- |
 | `src/pages/index.astro` | Home page and metadata |
+| `src/pages/404.astro` | Not-found page served by Cloudflare Pages |
+| `src/pages/sitemap.xml.ts`, `src/pages/robots.txt.ts` | Static sitemap and crawl rules generated using the configured site URL |
 | `src/styles/site.css` | Tailwind theme, shared styles, and illustration styling |
 | `src/content/projects/*.md` | One file per project listed on the site |
 | `src/content/projects/ja/`, `src/content/projects/en/` | Japanese and English examples of a project listing |
 | `src/content.config.ts` | Project metadata validation |
 | `src/components/ProjectListing.astro` | Renders each entry in the project list |
 | [Japanese template](templates/ja/project.md) and [English template](templates/en/project.md) | Templates for submitting a project |
-| `public/` | Illustrations, social sharing image, font license, and robots.txt |
+| `public/` | Illustrations, social sharing image, and font license |
 | `dist/` | Build output (excluded from Git) |
 
 ## Contributing

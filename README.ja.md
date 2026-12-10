@@ -37,13 +37,15 @@ AstroとTypeScriptでHTMLを静的生成します。ProjectsはAstro Content Col
 | ファイル・ディレクトリ | 用途 |
 | --- | --- |
 | `src/pages/index.astro` | トップページとメタデータ |
+| `src/pages/404.astro` | ページが見つからないときにCloudflare Pagesが表示する画面 |
+| `src/pages/sitemap.xml.ts`、`src/pages/robots.txt.ts` | 公開URLの設定から静的生成するサイトマップとクロール設定 |
 | `src/styles/site.css` | Tailwindのテーマ、共通スタイル、イラストの装飾 |
 | `src/content/projects/*.md` | サイト掲載用。1プロジェクトにつき1ファイル |
 | `src/content/projects/ja/`、`src/content/projects/en/` | 日本語・英語の掲載例 |
 | `src/content.config.ts` | プロジェクト情報の検証 |
 | `src/components/ProjectListing.astro` | Projects一覧の各項目 |
 | [日本語テンプレート](templates/ja/project.md)・[英語テンプレート](templates/en/project.md) | プロジェクト掲載用の雛形 |
-| `public/` | イラスト、共有用画像、フォントのライセンス、robots.txt |
+| `public/` | イラスト、共有用画像、フォントのライセンス |
 | `dist/` | ビルド結果（Git管理外） |
 
 ## 参加する
