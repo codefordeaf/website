@@ -37,7 +37,7 @@ AstroとTypeScriptでHTMLを静的生成します。ProjectsはAstro Content Col
 | ファイル・ディレクトリ | 用途 |
 | --- | --- |
 | `src/pages/index.astro` | トップページとメタデータ |
-| `src/pages/404.astro` | ページが見つからないときにCloudflare Pagesが表示する画面 |
+| `src/pages/404.astro` | ページが見つからないときに表示する画面 |
 | `src/pages/sitemap.xml.ts`、`src/pages/robots.txt.ts` | 公開URLの設定から静的生成するサイトマップとクロール設定 |
 | `src/styles/site.css` | Tailwindのテーマ、共通スタイル、イラストの装飾 |
 | `src/content/projects/*.md` | サイト掲載用。1プロジェクトにつき1ファイル |
@@ -54,25 +54,11 @@ Issues、Pull Requests、Discussionsには、日本語・英語のどちらで�
 
 プロジェクトを掲載するには、テンプレートをコピーしてMarkdownを1件追加し、Pull Requestを送ります。Code for DeafのGitHub Organization以外で開発しているOSSも掲載できます。サイトのデザイン、文言、アクセシビリティの改善も歓迎します。[貢献方法](CONTRIBUTING.ja.md)・[GitHub Organization](https://github.com/codefordeaf)
 
-## Cloudflare Pagesで公開する
+## 公開
 
-1. Code for Deaf専用のCloudflareアカウントで **Workers & Pages → Create application → Pages** を選び、既存のGitリポジトリをインポートします。
-2. GitHubのPublicリポジトリ `codefordeaf/website` を接続し、以下を設定します。リポジトリが公開されたら `PUBLIC_SOURCE_URL` にそのURLを指定すると、フッターにソースコードへのリンクが表示されます。
-3. Pagesが割り当てるURLを確かめ、正式な公開URLをビルド環境変数 `SITE_URL` に指定します。設定後のデプロイで、canonical・OGP・Twitter Cardが同じ公開先を参照します。
+サイトの編集とPull Requestは `codefordeaf/website` で行います。`main` にpushすると、[公開用ワークフロー](.github/workflows/github-pages.yml) がGitHub Pages用にビルドし、静的ファイルを [公開専用リポジトリ](https://github.com/codefordeaf/codefordeaf.github.io) の `main` に送ります。公開URLは [codefordeaf.github.io](https://codefordeaf.github.io/) です。
 
-| 項目 | 値 |
-| --- | --- |
-| プロジェクト名の候補 | `codefordeaf` |
-| Production branch | `main` |
-| Framework preset | Astro |
-| Root directory | リポジトリ直下（空欄） |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Node.js | `NODE_VERSION=24.19.0` |
-| `SITE_URL` | 公開先の絶対URL。既定の候補は `https://codefordeaf.pages.dev/` |
-| `PUBLIC_SOURCE_URL` | リポジトリ公開後に `https://github.com/codefordeaf/website` を指定。未設定時はリンクを非表示 |
-
-[Cloudflare PagesのGit接続手順](https://developers.cloudflare.com/pages/get-started/git-integration/)・[ビルド設定](https://developers.cloudflare.com/pages/configuration/build-configuration/)
+公開専用リポジトリのPagesは **Deploy from a branch → main → /(root)** を使用します。デプロイ鍵を更新するときは、そのリポジトリに書き込み用の公開鍵を登録し、対応する秘密鍵を `website` のActionsシークレット `PAGES_DEPLOY_KEY` に保存します。
 
 ## ライセンス
 

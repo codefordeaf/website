@@ -35,7 +35,7 @@ After Astro renders the Markdown, `npm run build` collects the characters used i
 | File or directory | Purpose |
 | --- | --- |
 | `src/pages/index.astro` | Home page and metadata |
-| `src/pages/404.astro` | Not-found page served by Cloudflare Pages |
+| `src/pages/404.astro` | Custom 404 page |
 | `src/pages/sitemap.xml.ts`, `src/pages/robots.txt.ts` | Static sitemap and crawl rules generated using the configured site URL |
 | `src/styles/site.css` | Tailwind theme, shared styles, and illustration styling |
 | `src/content/projects/*.md` | One file per project listed on the site |
@@ -52,25 +52,11 @@ You can use Japanese or English in issues, pull requests, and discussions. Posts
 
 To list a project, copy a template, add one Markdown file, and open a pull request. We welcome open source projects developed outside the Code for Deaf GitHub organization, as well as improvements to the site’s design, wording, and accessibility. [Contributing guide](CONTRIBUTING.md) · [GitHub organization](https://github.com/codefordeaf)
 
-## Deploying to Cloudflare Pages
+## Deploying
 
-1. In the dedicated Code for Deaf Cloudflare account, choose **Workers & Pages → Create application → Pages** and import an existing Git repository.
-2. Connect the public GitHub repository `codefordeaf/website` and use the settings below. Once the repository is public, set `PUBLIC_SOURCE_URL` to its URL to show a source code link in the footer.
-3. Check the URL assigned by Pages and set the build environment variable `SITE_URL` to the official public URL. On the next deployment, the canonical URL, Open Graph, and Twitter Card metadata will all point to that site.
+Make changes and open pull requests in `codefordeaf/website`. On a push to `main`, the [deployment workflow](.github/workflows/github-pages.yml) builds the GitHub Pages version and publishes the static files to `main` in the [publishing repository](https://github.com/codefordeaf/codefordeaf.github.io). The public URL is [codefordeaf.github.io](https://codefordeaf.github.io/).
 
-| Setting | Value |
-| --- | --- |
-| Suggested project name | `codefordeaf` |
-| Production branch | `main` |
-| Framework preset | Astro |
-| Root directory | Repository root (leave blank) |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Node.js | `NODE_VERSION=24.19.0` |
-| `SITE_URL` | Absolute URL of the public site. The default is `https://codefordeaf.pages.dev/`. |
-| `PUBLIC_SOURCE_URL` | Set to `https://github.com/codefordeaf/website` once the repository is public. The footer link is hidden when this is unset. |
-
-[Cloudflare Pages Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/) · [Build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/)
+The publishing repository uses **Deploy from a branch → main → /(root)**. To rotate the deploy key, add the new public key to that repository with write access and store its private key in the `PAGES_DEPLOY_KEY` Actions secret in `website`.
 
 ## License
 
