@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { buildFontSubsets } from './scripts/subset-font.mjs';
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://codefordeaf.pages.dev/',
+  site: process.env.SITE_URL || 'https://codefordeaf.github.io/',
   output: 'static',
   vite: { plugins: [tailwindcss()] },
   integrations: [{
