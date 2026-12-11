@@ -4,9 +4,8 @@ summary: 周囲の音の気配を可視化するアプリ
 platform: macOS
 category: Accessibility
 status: coming-soon
-# japaneseName: 日本語名
-# repository: https://github.com/owner/repository
-# website: https://example.org/
+repository: https://github.com/kohe/otosata
+website: https://otosata.pages.dev
 license: MIT
 maintainer: Kohei Ito
 # icon: ./assets/project-icon.png
